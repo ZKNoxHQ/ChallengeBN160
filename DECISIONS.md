@@ -36,14 +36,13 @@ Décision. `verify` refait le recalcul complet de `check` et s'arrête avec le c
 
 Codes de sortie. 0 : solution valide ou instance conforme. 1 : solution invalide ou instance non conforme. 2 : erreur d'usage ou fichier d'instance refusé. 3 : autotest Keccak en échec.
 
-## ADR-0004 : instance de 192 bits dans le même dépôt, même message (2026-12-06)
+## ADR-0004 : instance de 192 bits, même procédure, même message (2026-12-06)
 
-Contexte. Un challenge de taille supérieure est demandé, à 192 bits. L'annexe A contient une courbe de 192 bits et l'outil la gère déjà (ADR-0002).
+Contexte. Un second challenge est demandé, à 192 bits. L'annexe A contient une courbe de 192 bits et l'outil la gère déjà (ADR-0002).
 
 Décision.
 - L'instance BN192 utilise la courbe de 192 bits de l'annexe A, sans modification, avec la règle de G et le hachage vers la courbe de BN160.
 - Le message reste `thisistheend`.
-- L'instance est ajoutée à ce dépôt (`instances/bn192-ecdlp-thisistheend.json`) et décrite dans `BN192.md`. Le README reste celui de BN160.
 - L'outil n'est pas modifié. Le JSON porte `version_outil` 2.0.0.
 
 Raisons.
@@ -52,5 +51,21 @@ Raisons.
 - L'Algorithme 1 exécuté à la lettre pour 192 bits donne u = −96628818143676, b = 23 et un ordre au bas de la plage. Les raisons de l'ADR-0001 valent ici.
 
 Conséquences.
-- Le dépôt, nommé ChallengeBN160, contient deux instances. Un dépôt séparé reste possible : `BN192.md`, le JSON et l'outil se copient tels quels.
-- À 192 bits, les estimations placent TNFS dans F_{p¹²} (2^85 à 2^91) sous rho (2^94,5). BN192 est la première taille de l'annexe A où la voie du couplage est attendue comme la moins chère. `BN192.md` le dit et rappelle que les unités diffèrent.
+- À 192 bits, les estimations placent TNFS dans F_{p¹²} (2^85 à 2^91) sous rho (2^94,5). BN192 est la première taille de l'annexe A où la voie du couplage est attendue comme la moins chère. `bn192/COST.md` le dit et rappelle que les unités diffèrent.
+
+## ADR-0005 : un dossier par challenge, README court (2026-12-06)
+
+Contexte. La version 2.1.0 ajoutait BN192 dans un `BN192.md` à la racine, à côté d'un README resté celui de BN160. Demande : les deux challenges décrits brièvement dans le README, la provenance des paramètres (nothing up my sleeve) dans des fichiers en lien, rangés dans des sous-répertoires et navigables depuis le README.
+
+Décision.
+- Un dossier par challenge : `bn160/` et `bn192/`. Chacun contient l'instance JSON, `NOTHING-UP-MY-SLEEVE.md` et `COST.md`.
+- Le README ne garde par challenge que p, n, Q, le coût en une ligne et les liens. Il porte aussi les commandes `check` et `verify`.
+- L'estimation de coût sort elle aussi du README, vers `COST.md` : elle est plus longue que la provenance, et le README doit rester court.
+- Chaque fichier d'un dossier commence par une ligne de liens : README, instance, autre fichier du dossier, fichier homologue de l'autre challenge.
+- Le dossier `instances/` est supprimé.
+
+Conséquences.
+- Le chemin de l'instance BN160 change. Les commandes `check` et `verify` prennent le nouveau chemin. Le contenu du JSON ne change pas.
+- Ajouter une taille revient à ajouter un dossier.
+- Le dépôt garde le nom ChallengeBN160 et contient deux challenges.
+- La 2.1.0 est retirée (voir `VERSION.md`).

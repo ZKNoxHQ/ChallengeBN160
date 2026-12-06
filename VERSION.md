@@ -1,25 +1,31 @@
 # VERSION
 
-## 2.1.0 (2026-12-06)
+## 2.2.0 (2026-12-06)
 
-Ajout d'une instance de 192 bits. L'instance BN160 (version 2.0.0) et l'outil ne changent pas.
+Deux challenges, BN160 et BN192, présentés à égalité. L'outil et l'instance BN160 ne changent pas ; les fichiers changent de place.
 
-Instance BN192
-- Courbe : celle de 192 bits de l'annexe A de l'article BN (y² = x³ + 3, u = −114911677977917, G = (1, 2)). Voir `DECISIONS.md`, ADR-0004.
+Arborescence (`DECISIONS.md`, ADR-0005)
+- Un dossier par challenge, `bn160/` et `bn192/`. Chacun contient l'instance JSON, `NOTHING-UP-MY-SLEEVE.md` (provenance des paramètres) et `COST.md` (coût estimé).
+- `instances/bn160-ecdlp-thisistheend.json` devient `bn160/bn160-ecdlp-thisistheend.json`, contenu identique (même SHA-256). Le dossier `instances/` disparaît.
+- `README.md` : description courte des deux challenges (p, n, Q, coût en une ligne), liens vers les fichiers de chaque dossier, commandes `check` et `verify`.
+- Le texte de provenance et l'estimation de coût de BN160 passent du README à `bn160/`, sans changement de fond.
+
+Instance BN192 (`DECISIONS.md`, ADR-0004)
+- Courbe : celle de 192 bits de l'annexe A de l'article BN (y² = x³ + 3, u = −114911677977917, G = (1, 2)).
 - Q par la même procédure et le même message : x₀ = Keccak-256("thisistheend") mod p, 0 incrément, ordonnée paire.
   Q = (0x48a155b3b102956115d46e13591860376276d2b8fa863e6c, 0x86bdeaa464be978fb65a96176b748a9515ca8fc420a24e64).
-- Fichier `instances/bn192-ecdlp-thisistheend.json`, sortie de `generate --bits 192` avec l'outil 2.0.0.
-
-Documentation
-- `BN192.md` (anglais) : paramètres, provenance, coûts. Rho : 2^94,5 additions avec le groupe d'automorphismes d'ordre 6. TNFS dans F_{p¹²} (2304 bits) : 2^85 à 2^91 avec les trois points de calibration du README, donc sous rho.
-- `README.md` : renvoi vers `BN192.md`, table des fichiers, paragraphe sur les autres tailles.
-- `SHA256SUMS` : deux fichiers ajoutés.
+- Fichier `bn192/bn192-ecdlp-thisistheend.json`, sortie de `generate --bits 192` avec l'outil 2.0.0.
+- Coût (`bn192/COST.md`). Rho : 2^94,5 additions avec le groupe d'automorphismes d'ordre 6. TNFS dans F_{p¹²} (2304 bits) : 2^85 à 2^91 avec les trois points de calibration de BN160, donc sous rho.
 
 Tests passés
-- `generate --bits 192` redonne le fichier à l'identique ; `check` conforme.
-- Contre-vérification par un code séparé de l'outil (Keccak-256 de pycryptodome, primalité par gmpy2 et sympy, arithmétique jacobienne) : (p, n, t) égaux aux valeurs de l'annexe A, n·G = O, n·Q = O, ordre de p modulo n égal à 12.
+- `generate --bits 192` redonne le fichier BN192 à l'identique ; `check` conforme pour les deux instances aux nouveaux chemins.
+- Contre-vérification de BN192 par un code séparé de l'outil (Keccak-256 de pycryptodome, primalité par gmpy2 et sympy, arithmétique jacobienne) : (p, n, t) égaux aux valeurs de l'annexe A, n·G = O, n·Q = O, ordre de p modulo n égal à 12.
 - `verify` rejette k = 1 et k = 12345 (code 1). Fichier modifié (ordonnée de Q opposée) : rejeté par `check` (code 1) et par `verify` (code 2).
-- Instance BN160 : fichier inchangé, `check` conforme.
+- Tous les liens relatifs du README et des fichiers des deux dossiers pointent sur un fichier présent.
+
+## 2.1.0 (2026-12-06), retirée
+
+Première livraison de BN192 : `BN192.md` à la racine, `instances/bn192-ecdlp-thisistheend.json`, README resté celui de BN160. Poussée puis retirée le jour même, remplacée par la 2.2.0. L'instance BN192 est la même dans les deux versions (même fichier JSON, même SHA-256).
 
 ## 2.0.0 (2026-12-06)
 
