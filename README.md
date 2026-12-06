@@ -4,6 +4,8 @@ A single discrete logarithm problem on the 160-bit Barreto-Naehrig curve publish
 
 Instance version 2.0.0. Version 1 used another curve and another target point; a solution of one version says nothing about the other (see `VERSION.md`).
 
+A second instance, built by the same procedure on the 192-bit curve of the same appendix, is described in `BN192.md`.
+
 ## 1. The problem
 
 Find the integer k ∈ [0, n) such that **k·G = Q** on E: y² = x³ + 3 over F_p.
@@ -82,6 +84,8 @@ The estimate therefore lies between 2^77 and 2^84, and the two calibration point
 | File | Contents |
 |---|---|
 | `instances/bn160-ecdlp-thisistheend.json` | instance: u, p, n, t, b, G, h, x₀, Q, origin of the curve |
+| `instances/bn192-ecdlp-thisistheend.json` | 192-bit instance, same fields |
+| `BN192.md` | description and cost estimate of the 192-bit instance |
 | `tools/bn_ecdlp_challenge.py` | `generate` (with `--bits`, `--message`, `--origine`), `check` (full recomputation), `verify` (checks k·G = Q) |
 | `VERSION.md` | changelog |
 | `DECISIONS.md` | design decisions |
@@ -89,7 +93,7 @@ The estimate therefore lies between 2^77 and 2^84, and the two calibration point
 
 The script's messages, the JSON field descriptions, `VERSION.md` and `DECISIONS.md` are in French.
 
-Other sizes: `generate --bits 192`, `--bits 224` and `--bits 256` use the other curves of Appendix A. Sizes absent from the appendix (`--bits 96`, `--bits 128`, etc.) use Algorithm 1 of the paper. A BN ladder from 64 to 160 bits, on the model of the HQC challenge, would therefore combine Algorithm 1 curves below 160 bits with the Appendix A curve at 160 bits.
+Other sizes: the 192-bit instance is published (`BN192.md`). `generate --bits 224` and `--bits 256` use the remaining curves of Appendix A. Sizes absent from the appendix (`--bits 96`, `--bits 128`, etc.) use Algorithm 1 of the paper. A BN ladder from 64 to 160 bits, on the model of the HQC challenge, would therefore combine Algorithm 1 curves below 160 bits with the Appendix A curve at 160 bits.
 
 ## 6. References
 

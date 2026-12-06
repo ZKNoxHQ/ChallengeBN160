@@ -1,5 +1,26 @@
 # VERSION
 
+## 2.1.0 (2026-12-06)
+
+Ajout d'une instance de 192 bits. L'instance BN160 (version 2.0.0) et l'outil ne changent pas.
+
+Instance BN192
+- Courbe : celle de 192 bits de l'annexe A de l'article BN (y² = x³ + 3, u = −114911677977917, G = (1, 2)). Voir `DECISIONS.md`, ADR-0004.
+- Q par la même procédure et le même message : x₀ = Keccak-256("thisistheend") mod p, 0 incrément, ordonnée paire.
+  Q = (0x48a155b3b102956115d46e13591860376276d2b8fa863e6c, 0x86bdeaa464be978fb65a96176b748a9515ca8fc420a24e64).
+- Fichier `instances/bn192-ecdlp-thisistheend.json`, sortie de `generate --bits 192` avec l'outil 2.0.0.
+
+Documentation
+- `BN192.md` (anglais) : paramètres, provenance, coûts. Rho : 2^94,5 additions avec le groupe d'automorphismes d'ordre 6. TNFS dans F_{p¹²} (2304 bits) : 2^85 à 2^91 avec les trois points de calibration du README, donc sous rho.
+- `README.md` : renvoi vers `BN192.md`, table des fichiers, paragraphe sur les autres tailles.
+- `SHA256SUMS` : deux fichiers ajoutés.
+
+Tests passés
+- `generate --bits 192` redonne le fichier à l'identique ; `check` conforme.
+- Contre-vérification par un code séparé de l'outil (Keccak-256 de pycryptodome, primalité par gmpy2 et sympy, arithmétique jacobienne) : (p, n, t) égaux aux valeurs de l'annexe A, n·G = O, n·Q = O, ordre de p modulo n égal à 12.
+- `verify` rejette k = 1 et k = 12345 (code 1). Fichier modifié (ordonnée de Q opposée) : rejeté par `check` (code 1) et par `verify` (code 2).
+- Instance BN160 : fichier inchangé, `check` conforme.
+
 ## 2.0.0 (2026-12-06)
 
 Changement d'instance. Une solution de la version 1 ne vaut pas pour la version 2.

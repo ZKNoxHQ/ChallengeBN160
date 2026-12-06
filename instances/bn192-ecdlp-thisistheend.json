@@ -1,0 +1,65 @@
+{
+  "nom": "bn192-ecdlp-thisistheend",
+  "version_outil": "2.0.0",
+  "bits": 192,
+  "message": "thisistheend",
+  "origine_courbe": "annexe-a",
+  "u": {
+    "hex": "-0x6882f5bf153d",
+    "dec": "-114911677977917"
+  },
+  "p": {
+    "hex": "0xfffffff526bac3d523661124f38543e91f0186c1f247719b",
+    "dec": "6277101719531269400517043710060892862318604713139674509723"
+  },
+  "n": {
+    "hex": "0xfffffff526bac3d523661123f38543ee8ba2eb5d35910e65",
+    "dec": "6277101719531269400517043709981664699904401744160036556389"
+  },
+  "t": {
+    "hex": "0xfffffffa935e9b64bcb66337",
+    "dec": "79228162414202968979637953335"
+  },
+  "b": 3,
+  "G": {
+    "x": {
+      "hex": "0x1",
+      "dec": "1"
+    },
+    "y": {
+      "hex": "0x2",
+      "dec": "2"
+    }
+  },
+  "h": "e96a5801a73cf094501aff455ba1264bd6ea0930a660e6a3c86f86f0dc989be1",
+  "x0": {
+    "hex": "0x48a155b3b102956115d46e13591860376276d2b8fa863e6c",
+    "dec": "1780887664352437354838395980966189709642886207880923856492"
+  },
+  "increments": 0,
+  "Q": {
+    "x": {
+      "hex": "0x48a155b3b102956115d46e13591860376276d2b8fa863e6c",
+      "dec": "1780887664352437354838395980966189709642886207880923856492"
+    },
+    "y": {
+      "hex": "0x86bdeaa464be978fb65a96176b748a9515ca8fc420a24e64",
+      "dec": "3303860833248444638664193441887724503137865649016551919204"
+    }
+  },
+  "descriptions": {
+    "bits": "taille en bits de p et de n",
+    "message": "chaîne hachée vers la courbe (octets UTF-8, sans terminateur)",
+    "origine_courbe": "annexe-a : courbe de l'annexe A de l'article BN ; algo1 : Algorithme 1 du même article",
+    "u": "paramètre BN, p = 36u^4 + 36u^3 + 24u^2 + 6u + 1",
+    "p": "caractéristique du corps de base F_p",
+    "n": "ordre premier de E(F_p), n = p + 1 - t",
+    "t": "trace de Frobenius, t = 6u^2 + 1",
+    "b": "coefficient de la courbe E : y^2 = x^3 + b",
+    "G": "générateur : point d'abscisse minimale x >= 0, ordonnée paire",
+    "h": "Keccak-256(message), hexadécimal gros-boutiste",
+    "x0": "h lu comme entier gros-boutiste, réduit modulo p",
+    "increments": "nombre d'incréments de x0 avant de tomber sur une abscisse de la courbe",
+    "Q": "cible : point d'abscisse x0 + increments, ordonnée paire ; trouver k tel que k.G = Q"
+  }
+}

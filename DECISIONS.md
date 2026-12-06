@@ -35,3 +35,22 @@ Contexte. `verify` lit p, G et Q dans le fichier JSON. Un fichier modifié ferai
 Décision. `verify` refait le recalcul complet de `check` et s'arrête avec le code 2 si le fichier n'est pas conforme. Coût : moins d'une seconde.
 
 Codes de sortie. 0 : solution valide ou instance conforme. 1 : solution invalide ou instance non conforme. 2 : erreur d'usage ou fichier d'instance refusé. 3 : autotest Keccak en échec.
+
+## ADR-0004 : instance de 192 bits dans le même dépôt, même message (2026-12-06)
+
+Contexte. Un challenge de taille supérieure est demandé, à 192 bits. L'annexe A contient une courbe de 192 bits et l'outil la gère déjà (ADR-0002).
+
+Décision.
+- L'instance BN192 utilise la courbe de 192 bits de l'annexe A, sans modification, avec la règle de G et le hachage vers la courbe de BN160.
+- Le message reste `thisistheend`.
+- L'instance est ajoutée à ce dépôt (`instances/bn192-ecdlp-thisistheend.json`) et décrite dans `BN192.md`. Le README reste celui de BN160.
+- L'outil n'est pas modifié. Le JSON porte `version_outil` 2.0.0.
+
+Raisons.
+- L'organisateur n'a aucun choix nouveau : courbe publiée, même procédure, même chaîne.
+- Les deux cibles sont dans des groupes d'ordres premiers différents, sur des corps différents (x₀ est h réduit modulo deux premiers différents). Une solution de l'une ne dit rien de l'autre.
+- L'Algorithme 1 exécuté à la lettre pour 192 bits donne u = −96628818143676, b = 23 et un ordre au bas de la plage. Les raisons de l'ADR-0001 valent ici.
+
+Conséquences.
+- Le dépôt, nommé ChallengeBN160, contient deux instances. Un dépôt séparé reste possible : `BN192.md`, le JSON et l'outil se copient tels quels.
+- À 192 bits, les estimations placent TNFS dans F_{p¹²} (2^85 à 2^91) sous rho (2^94,5). BN192 est la première taille de l'annexe A où la voie du couplage est attendue comme la moins chère. `BN192.md` le dit et rappelle que les unités diffèrent.
