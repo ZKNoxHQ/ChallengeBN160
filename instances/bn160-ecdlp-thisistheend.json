@@ -1,0 +1,65 @@
+{
+  "nom": "bn160-ecdlp-thisistheend",
+  "version_outil": "2.0.0",
+  "bits": 160,
+  "message": "thisistheend",
+  "origine_courbe": "annexe-a",
+  "u": {
+    "hex": "0x6882f5bc57",
+    "dec": "448873741399"
+  },
+  "p": {
+    "hex": "0xffffffda48afd02cccf4fe550dc1ddf3f4046e43",
+    "dec": "1461501624496790265145448589920785493717258890819"
+  },
+  "n": {
+    "hex": "0xffffffda48afd02cccf3fe550dd4bad595810cdd",
+    "dec": "1461501624496790265145447380994971188499300027613"
+  },
+  "t": {
+    "hex": "0xffffffed231e5e836167",
+    "dec": "1208925814305217958863207"
+  },
+  "b": 3,
+  "G": {
+    "x": {
+      "hex": "0x1",
+      "dec": "1"
+    },
+    "y": {
+      "hex": "0x2",
+      "dec": "2"
+    }
+  },
+  "h": "e96a5801a73cf094501aff455ba1264bd6ea0930a660e6a3c86f86f0dc989be1",
+  "x0": {
+    "hex": "0x6947cc72724f671c2fad911e383afc35dcace0e0",
+    "dec": "601045193696063006657467901610483503610580492512"
+  },
+  "increments": 0,
+  "Q": {
+    "x": {
+      "hex": "0x6947cc72724f671c2fad911e383afc35dcace0e0",
+      "dec": "601045193696063006657467901610483503610580492512"
+    },
+    "y": {
+      "hex": "0x41a5cb3756b22f3b9221d752deb64385b52ed726",
+      "dec": "374781725686120244346453147890208399434498103078"
+    }
+  },
+  "descriptions": {
+    "bits": "taille en bits de p et de n",
+    "message": "chaîne hachée vers la courbe (octets UTF-8, sans terminateur)",
+    "origine_courbe": "annexe-a : courbe de l'annexe A de l'article BN ; algo1 : Algorithme 1 du même article",
+    "u": "paramètre BN, p = 36u^4 + 36u^3 + 24u^2 + 6u + 1",
+    "p": "caractéristique du corps de base F_p",
+    "n": "ordre premier de E(F_p), n = p + 1 - t",
+    "t": "trace de Frobenius, t = 6u^2 + 1",
+    "b": "coefficient de la courbe E : y^2 = x^3 + b",
+    "G": "générateur : point d'abscisse minimale x >= 0, ordonnée paire",
+    "h": "Keccak-256(message), hexadécimal gros-boutiste",
+    "x0": "h lu comme entier gros-boutiste, réduit modulo p",
+    "increments": "nombre d'incréments de x0 avant de tomber sur une abscisse de la courbe",
+    "Q": "cible : point d'abscisse x0 + increments, ordonnée paire ; trouver k tel que k.G = Q"
+  }
+}
